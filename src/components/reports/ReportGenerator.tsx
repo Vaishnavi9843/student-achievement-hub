@@ -140,10 +140,10 @@ export function ReportGenerator() {
               {/* Generate Button */}
               <Button 
                 className={`w-full curve-soft ${report.gradient} text-white shadow-soft transition-bounce hover:shadow-glow`}
-                onClick={() => handleGenerateReport(report.id)}
+                onClick={() => window.open('/sample-reports', '_blank')}
               >
                 <Download className="h-4 w-4 mr-2" />
-                Generate {report.title}
+                View Sample Report
               </Button>
             </CardContent>
           </Card>
