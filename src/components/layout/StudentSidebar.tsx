@@ -9,7 +9,8 @@ import {
   Settings, 
   GraduationCap,
   Award,
-  Target
+  Target,
+  FileOutput
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ const navigationItems = [
   { title: "Events", url: "/events", icon: Calendar },
   { title: "Clubs", url: "/clubs", icon: Users },
   { title: "Portfolio", url: "/portfolio", icon: FileText },
+  { title: "Reports", url: "/reports", icon: FileOutput },
   { title: "Analytics", url: "/analytics", icon: BarChart3 },
   { title: "Profile", url: "/profile", icon: GraduationCap },
   { title: "Settings", url: "/settings", icon: Settings },

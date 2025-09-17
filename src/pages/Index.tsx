@@ -2,6 +2,7 @@ import { StatsCards } from "@/components/dashboard/StatsCards";
 import { ActivityTracker } from "@/components/dashboard/ActivityTracker";
 import { ProgressOverview } from "@/components/dashboard/ProgressOverview";
 import { UpcomingEvents } from "@/components/dashboard/UpcomingEvents";
+import { QuickReports } from "@/components/dashboard/QuickReports";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { StudentSidebar } from "@/components/layout/StudentSidebar";
 
@@ -39,10 +40,8 @@ const Index = () => {
             {/* Upcoming Events */}
             <UpcomingEvents />
             
-            {/* Additional space for future components */}
-            <div className="space-y-6">
-              {/* Placeholder for achievements or other widgets */}
-            </div>
+            {/* Quick Reports */}
+            <QuickReports />
           </div>
         </main>
       </div>
