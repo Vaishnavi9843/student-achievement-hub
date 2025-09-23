@@ -8,9 +8,9 @@ import {
   BarChart3, 
   Settings, 
   GraduationCap,
-  Award,
   Target,
-  FileOutput
+  FileOutput,
+  LogIn // ✅ Import login icon
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -34,13 +34,26 @@ export function StudentSidebar() {
     <div className="flex h-screen w-64 flex-col bg-card shadow-medium">
       {/* Logo/Header */}
       <div className="flex items-center gap-3 p-6 border-b border-border">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl gradient-primary">
-          <Award className="h-6 w-6 text-white" />
-        </div>
+        <img 
+          src="/logo-image.png"   // <-- put your logo in public/logo.png
+          alt="Student Hub Logo" 
+          className="h-10 w-10 object-contain rounded-xl"
+        />
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Smart Hub</h2>
-          <p className="text-sm text-muted-foreground">Student Portal</p>
+          <h2 className="text-lg font-semibold text-foreground">I2IT</h2>
+          <p className="text-sm text-muted-foreground">Student Hub</p>
         </div>
+      </div>
+
+      {/* ✅ Sign In / Sign Up Section */}
+      <div className="p-4 border-b border-border">
+        <NavLink
+          to="/login"   // <-- this will redirect to login.tsx route
+          className="flex items-center gap-3 rounded-xl px-4 py-3 bg-primary text-white text-sm font-medium shadow-soft hover:bg-primary/90 transition-smooth"
+        >
+          <LogIn className="h-5 w-5" />
+          Sign In / Sign Up
+        </NavLink>
       </div>
 
       {/* Navigation */}
