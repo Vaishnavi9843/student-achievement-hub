@@ -25,9 +25,7 @@ export function QuickReports() {
                 <p className="text-sm text-muted-foreground">Accreditation report</p>
               </div>
             </div>
-            <Button size="sm" className="w-full curve-soft gradient-primary text-white">
-              Generate PDF
-            </Button>
+            <Button asChild size="sm" className="w-full curve-soft gradient-primary text-white"><Link to="/reports">Generate PDF</Link></Button>
           </div>
 
           {/* HOD Report */}
@@ -41,9 +39,7 @@ export function QuickReports() {
                 <p className="text-sm text-muted-foreground">Department summary</p>
               </div>
             </div>
-            <Button size="sm" className="w-full curve-soft gradient-success text-white">
-              Generate PDF
-            </Button>
+            <Button asChild size="sm" className="w-full curve-soft gradient-success text-white"><Link to="/reports">Generate PDF</Link></Button>
           </div>
         </div>
 

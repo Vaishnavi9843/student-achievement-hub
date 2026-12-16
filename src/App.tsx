@@ -4,23 +4,25 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import { lazy, Suspense } from "react";
+
 // Pages
 import Index from "./pages/Index";
-import Reports from "./pages/Reports";
-import SampleReports from "./pages/SampleReports";
+const Reports = lazy(() => import("./pages/Reports"));
+const SampleReports = lazy(() => import("./pages/SampleReports"));
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";  // ✅ Import your login.tsx page
 
 // Dashboard Components
-import Achievements from "./components/dashboard/Achievements";
-import Activities from "./components/dashboard/Activities";
-import Courses from "./components/dashboard/Courses";
-import Events from "./components/dashboard/Events";
-import Clubs from "./components/dashboard/Clubs";
-import Portfolio from "./components/dashboard/PortfolioPDF";
-import Analytics from "./components/dashboard/Analytics";
-import Profile from "./components/dashboard/Profile";
-import ClubsAndEvents from "./components/dashboard/ClubsAndEvents";
+const Achievements = lazy(() => import("./components/dashboard/Achievements"));
+const Activities = lazy(() => import("./components/dashboard/Activities"));
+const Courses = lazy(() => import("./components/dashboard/Courses"));
+const Events = lazy(() => import("./components/dashboard/Events"));
+const Clubs = lazy(() => import("./components/dashboard/Clubs"));
+const Portfolio = lazy(() => import("./components/dashboard/PortfolioPDF"));
+const Analytics = lazy(() => import("./components/dashboard/Analytics"));
+const Profile = lazy(() => import("./components/dashboard/Profile"));
+const ClubsAndEvents = lazy(() => import("./components/dashboard/ClubsAndEvents"));
 
 // import Settings from './components/dashboard/Settings';
 
@@ -32,9 +34,9 @@ const queryClient = new QueryClient();
 
 // ✅ Extended dummy profile to satisfy ProfileProps.ProfileData
 const dummyProfile = {
-  name: "Aditi Mane",
-  email: "aditimane12@gmail.com",
-  phone: "8446509804",
+  name: "Demo Student",
+  email: "student@example.com",
+  phone: "0000000000",
   location: "Pune,Maharashtra",
   about: "A passionate student and developer.",
   education: [
@@ -81,6 +83,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Suspense fallback={<div className="p-6">Loading...</div>}>
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Index />} />
@@ -107,6 +110,7 @@ const App = () => (
           {/* 404 Catch-All */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

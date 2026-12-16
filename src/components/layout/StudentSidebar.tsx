@@ -5,8 +5,7 @@ import {
   Calendar, 
   Users, 
   FileText, 
-  BarChart3, 
-  Settings, 
+  BarChart3,
   GraduationCap,
   Target,
   FileOutput,
@@ -26,7 +25,6 @@ const navigationItems = [
   { title: "Reports", url: "/reports", icon: FileOutput },
   { title: "Analytics", url: "/analytics", icon: BarChart3 },
   { title: "Profile", url: "/profile", icon: GraduationCap },
-  { title: "Settings", url: "/settings", icon: Settings },
 ];
 
 export function StudentSidebar() {
@@ -57,7 +55,7 @@ export function StudentSidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-1 p-4">
+      <nav className="flex-1 overflow-y-auto space-y-1 p-4">
         {navigationItems.map((item) => (
           <NavLink
             key={item.title}
@@ -81,10 +79,10 @@ export function StudentSidebar() {
       <div className="p-4 border-t border-border">
         <div className="flex items-center gap-3 p-3 rounded-xl bg-secondary">
           <div className="h-8 w-8 rounded-full gradient-primary flex items-center justify-center">
-            <span className="text-xs font-semibold text-white">JS</span>
+            <span className="text-xs font-semibold text-white">DS</span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-foreground truncate">John Smith</p>
+            <p className="text-sm font-medium text-foreground truncate">Demo Student</p>
             <p className="text-xs text-muted-foreground">Student ID: CS2024001</p>
           </div>
         </div>

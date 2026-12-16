@@ -10,7 +10,7 @@ const Index = () => {
   return (
     <div
       className="flex min-h-screen bg-cover bg-center"
-      style={{ backgroundImage: "url('/background.jpeg')" }} // ✅ replace with your actual file name
+      style={{ backgroundImage: "url('/i2it_college.jpeg')" }} // ✅ replace with your actual file name
     >
       {/* Sidebar */}
       <StudentSidebar />
