@@ -5,7 +5,7 @@ import { Building, Calendar, Trophy, BookOpen, Users, Target } from "lucide-reac
 export function NAACReport() {
   const studentData = {
     personalInfo: {
-      name: "John Smith",
+      name: "Demo Student",
       studentId: "CS2024001",
       program: "B.Tech Computer Science",
       batch: "2021-2025",

@@ -14,16 +14,6 @@ const SampleReports = () => {
     window.print();
   };
 
-  const handleDownload = (type: string) => {
-    // Simulate PDF download
-    const link = document.createElement('a');
-    link.href = '#';
-    link.download = `${type}_Report_${new Date().toISOString().split('T')[0]}.pdf`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   if (activeReport) {
     return (
       <div className="min-h-screen bg-gray-50">
@@ -46,16 +36,7 @@ const SampleReports = () => {
                 className="curve-soft"
               >
                 <Printer className="h-4 w-4 mr-2" />
-                Print
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={() => handleDownload(activeReport)}
-                className="curve-soft"
-              >
-                <Download className="h-4 w-4 mr-2" />
-                Download PDF
+                Print / Save as PDF
               </Button>
               <Button 
                 variant="outline" 
@@ -129,14 +110,6 @@ const SampleReports = () => {
                   >
                     View Sample Report
                   </Button>
-                  <Button 
-                    variant="outline" 
-                    size="icon"
-                    className="curve-soft"
-                    onClick={() => handleDownload("NAAC")}
-                  >
-                    <Download className="h-4 w-4" />
-                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -178,14 +151,6 @@ const SampleReports = () => {
                   >
                     View Sample Report
                   </Button>
-                  <Button 
-                    variant="outline" 
-                    size="icon"
-                    className="curve-soft"
-                    onClick={() => handleDownload("HOD")}
-                  >
-                    <Download className="h-4 w-4" />
-                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -210,7 +175,7 @@ const SampleReports = () => {
                     <Download className="h-6 w-6 text-success" />
                   </div>
                   <h4 className="font-semibold">Export Ready</h4>
-                  <p className="text-sm text-muted-foreground">Download as PDF, print, or share digitally</p>
+                  <p className="text-sm text-muted-foreground">Save as PDF, print, or share digitally</p>
                 </div>
                 <div className="text-center p-4">
                   <div className="h-12 w-12 rounded-full bg-warning/10 flex items-center justify-center mx-auto mb-2">

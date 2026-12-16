@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GraduationCap, Users, Crown } from "lucide-react";
-import logo from "@/pages/Login";
 
 type UserRole = "student" | "mentor" | "hod" | null;
 type AuthMode = "login" | "signup";
@@ -58,7 +57,7 @@ const Login = () => {
       alert("Passwords don't match!");
       return;
     }
-    navigate("/dashboard");
+    navigate("/");
   };
 
   const handleBackToRoles = () => {
